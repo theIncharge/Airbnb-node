@@ -27,3 +27,14 @@ export async function getHotelById(id:number){
     return hotel
 
 }
+
+export async function getAllHotels(){
+    const hotels=await Hotel.findAll()
+
+    if(!hotels){
+        logger.error(`No hotels found`)
+        throw new NotFoundError(`Cannot find hotels`)
+    }
+    logger.info(`hotels.found: ${hotels.length}`)
+    return hotels
+}
