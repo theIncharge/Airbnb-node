@@ -6,7 +6,6 @@ import { appErrorHandler, genericErrorHandler } from './middlewares/error.middle
 import logger from './config/logger.config';
 import { attachCorrelationIdMiddleware } from './middlewares/correlation.middleware';
 import sequelize from './db/models/sequelize';
-import Hotel from './db/models/hotel';
 const app = express();
 
 app.use(express.json());
@@ -32,12 +31,9 @@ app.listen(serverConfig.PORT, async () => {
     logger.info(`Server is running on http://localhost:${serverConfig.PORT}`);
     logger.info(`Press Ctrl+C to stop the server.`);
 
-    try{
+    
         await sequelize.authenticate()
         console.log("Sequelize is working fine")
-       const hotels=await Hotel.findAll()
-       logger.info("All hotels are: ",hotels)
-    }catch(error){
-        console.log("Something went wrong")
-    }
+      
+   
 });
